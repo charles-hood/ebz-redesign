@@ -135,6 +135,15 @@ WebKit, and a real $25 donation from Charles's laptop), and again Aug 21, 2026 o
 the direct portal URL. If a donor reports a form problem, it's an OCS support
 ticket (device model + iOS version + screenshot), not a repo change.
 
+### One Church MCP (Claude sessions only, added 2026-12-01)
+The `onechurch` MCP server is registered for this folder (local scope; sign in with `/mcp`). It lets a Claude session look things up in the church's One Church account. Authority and setup details: `~/Projects/onechurchsoftware/README.md`.
+
+- Good for here: finding an event's ID, date, time and registration state before editing a card or `data-ocs-id`; checking that a promoted event still exists; reading a form's fields; registrant counts for an event page.
+- It has no sermon tools. The sermons embed and the weekly sermon entry are not affected (that work is in `~/Projects/sermonkit`, by REST API).
+- The website cannot call it. It works only inside a Claude session under Charles's sign-in. A live feature on the site (a counter, a list) needs the embed script or a small backend on the VPS that holds a REST API key, like `retreat.service`. Never put a key or an MCP token in this repo or in page JavaScript.
+- This repo is on GitHub and the site is public. The MCP can read people, giving and accounting data: none of that goes into a file here, a commit message or a page.
+- Its four write tools (person note, workflow, connection, form entry) change church records and can send emails and texts. Show Charles the call and wait for his yes each time.
+
 ### YouTube
 - Channel: https://www.youtube.com/@ebenezermethodistchurchofm6983/streams
 - Livestream every Sunday at 11:15 AM
