@@ -170,8 +170,9 @@ async function load() {
         if (settled) return;
         const posts = (feed.posts || []).slice(0, feed.show || 9);
         if (!posts.length) throw new Error('empty feed');
-        settled = true;
-        list.replaceChildren(...posts.map(card));
+        const cards = posts.map(card); // may throw on malformed data: then the fallback
+        list.replaceChildren(...cards);
+        settled = true; // only once the cards are in (the timer cannot fire mid-render)
         list.removeAttribute('aria-busy');
         list.classList.add('is-loaded');
         layout();
