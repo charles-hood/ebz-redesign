@@ -20,3 +20,6 @@ assets GOLD COPY/
 !site/**/*.jpg
 !site/**/*.png
 ebenezer_meeting_notes_session.md
+
+# postcache feed: generated on the server (and by postcache/tools/demo_feed.py for local preview)
+site/feed/
