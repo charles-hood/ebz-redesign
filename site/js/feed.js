@@ -142,19 +142,35 @@ function fallback() {
     section.querySelector('.container').append(msg);
 }
 
+const FEED_TIMEOUT_MS = 10000;
+
 async function load() {
+    // A stalled server must not leave the skeleton pulsing forever. The timer shows the
+    // fallback after 10 s on any browser, whether the wait is for headers or the body;
+    // AbortController (where present) also cancels the request. Whichever comes first,
+    // the cards or the fallback, wins; the other is ignored.
+    let settled = false;
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const giveUp = (why) => {
+        if (settled) return;
+        settled = true;
+        console.warn('feed unavailable:', why);
+        fallback();
+    };
+    const timer = setTimeout(() => {
+        giveUp(new Error(`timed out after ${FEED_TIMEOUT_MS} ms`));
+        if (ctrl) ctrl.abort();
+    }, FEED_TIMEOUT_MS);
     try {
-        // A stalled server must not leave the skeleton pulsing forever: give up after
-        // 10 s and show the fallback (older browsers without AbortSignal.timeout wait).
         const opts = { headers: { Accept: 'application/json' } };
-        if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
-            opts.signal = AbortSignal.timeout(10000);
-        }
+        if (ctrl) opts.signal = ctrl.signal;
         const res = await fetch(FEED_URL, opts);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const feed = await res.json();
+        if (settled) return;
         const posts = (feed.posts || []).slice(0, feed.show || 9);
         if (!posts.length) throw new Error('empty feed');
+        settled = true;
         list.replaceChildren(...posts.map(card));
         list.removeAttribute('aria-busy');
         list.classList.add('is-loaded');
@@ -163,8 +179,9 @@ async function load() {
         for (const li of list.children) ro.observe(li);
         section.querySelector('.feed-footer').hidden = false;
     } catch (err) {
-        console.warn('feed unavailable:', err);
-        fallback();
+        giveUp(err);
+    } finally {
+        clearTimeout(timer);
     }
 }
 
