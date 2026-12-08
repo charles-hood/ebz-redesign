@@ -81,7 +81,10 @@ function card(post) {
     const li = el('li', { class: `feed-card feed-type-${post.type}` });
 
     const img = post.images && post.images[0];
-    if (img && safeUrl(img.src)) {
+    // Only our own cached files (or https, should a future source need it).
+    const imgOk = img && typeof img.src === 'string'
+        && (img.src.startsWith('/feed/img/') || img.src.startsWith('https://'));
+    if (imgOk) {
         const media = el('a', { class: 'feed-media', href: permalink, target: '_blank',
             rel: 'noopener', 'aria-label': post.type === 'video'
                 ? 'Watch the video on Facebook' : 'Open this post on Facebook' },
