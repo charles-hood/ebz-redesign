@@ -4,6 +4,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // Seasonal/Regular mode toggle via URL parameter
     // Add ?regular to URL to show non-seasonal hero (for demos)
     const urlParams = new URLSearchParams(window.location.search);
+
+    // Coming Up auto-expiry: any element inside .coming-up with
+    // data-until="YYYY-MM-DD" is removed from that date on (the visitor's local
+    // date), so an event card comes down the morning after its event without a
+    // deploy. If no card is left, the whole section hides. Preview a date with
+    // ?asof=YYYY-MM-DD. Delete expired cards from the HTML at the next edit.
+    const comingUp = document.querySelector('.coming-up');
+    if (comingUp) {
+        const asof = urlParams.get('asof');
+        const now = new Date();
+        const today = /^\d{4}-\d{2}-\d{2}$/.test(asof || '') ? asof
+            : `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        comingUp.querySelectorAll('[data-until]').forEach(el => {
+            if (today >= el.dataset.until) el.remove();
+        });
+        if (!comingUp.querySelector('.featured-event-card')) comingUp.style.display = 'none';
+    }
     if (urlParams.has('regular')) {
         // Swap to regular hero content
         const heroContent = document.querySelector('.hero-content-seasonal');

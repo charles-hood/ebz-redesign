@@ -86,24 +86,43 @@
 
     <!-- Featured Events Section ("Coming Up")
          Live since Dec 5, 2026 with the Christmas Eve card (OCS events 12558 at 5 PM
-         and 12559 at 7 PM; the 6 PM reception is 12560). After Dec 24, swap the card
-         for the next event or wrap the whole section in an HTML comment to hide it
-         (it was hidden Nov 1 to Dec 5, 2026). Cards are <a> tags wrapping an image:
+         and 12559 at 7 PM; the 6 PM reception is 12560). Dec 8, 2026: added the
+         Revive @ 5 Youth Takeover card (Sunday Dec 20, 5 PM, OCS event 10262, one
+         occurrence of the weekly contemporary service); pull it and its sentence
+         after Dec 20. Also Dec 8: Breakfast With Santa card (Saturday Dec 12,
+         9 AM to noon, OCS event 11281); pull it and its sentence after Dec 12.
+         Cards sit in date order, up to three across. Every card, list line and
+         button carries data-until (the day after its event): js/main.js removes
+         it from that date on and hides the section once no card is left, so the
+         takedowns happen by themselves; delete the expired HTML at the next edit.
+         After Dec 24, add the next event or wrap the whole section in an HTML
+         comment (it was hidden Nov 1 to Dec 5, 2026). Cards are <a> tags wrapping an image:
          OCS events link to https://ebz.onechurchsoftware.com/public/events/{EVENT_ID},
          site pages link directly. Full pattern: CLAUDE.md, "Featured Event Update Pattern". -->
     <section class="coming-up">
         <div class="container">
             <h2 class="section-title" style="text-align: center; margin-bottom: 1.5rem;">Coming Up</h2>
             <div class="featured-events-grid">
-                <a href="https://ebz.onechurchsoftware.com/public/events/12558" target="_blank" rel="noopener" class="featured-event-card" style="position: relative;">
+                <a href="https://ebz.onechurchsoftware.com/public/events/11281" target="_blank" rel="noopener" class="featured-event-card" data-until="2026-12-13" style="position: relative;">
+                    <img src="images/breakfast-with-santa.webp" alt="Breakfast With Santa, Saturday, December 12 from 9:00 AM to noon, a free family event: Santa smiling beside a lit Christmas tree" loading="lazy" decoding="async">
+                    <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem 1rem; background: linear-gradient(transparent, rgba(16, 32, 54, 0.88)); color: #fff; font-family: 'Playfair Display', serif; font-size: 1.4rem; text-align: center;">Breakfast With Santa<span style="display: block; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; letter-spacing: 0.05em; margin-top: 0.3rem; color: #e8d59a;">Saturday, Dec 12 &middot; 9 AM to Noon &middot; Free</span></span>
+                </a>
+                <a href="https://ebz.onechurchsoftware.com/public/events/10262" target="_blank" rel="noopener" class="featured-event-card" data-until="2026-12-21">
+                    <img src="images/revive-at-5-youth-takeover.webp" alt="Revive @ 5 Youth Takeover, Worship Across Generations: Sunday, December 20 at 5 p.m., a Christmas worship service led by our youth. All generations are welcome." loading="lazy" decoding="async">
+                </a>
+                <a href="https://ebz.onechurchsoftware.com/public/events/12558" target="_blank" rel="noopener" class="featured-event-card" data-until="2026-12-25" style="position: relative;">
                     <img src="images/christmas-eve-candlelight.webp" alt="Christmas Eve Candlelight Services, Thursday, December 24 at 5:00 and 7:00 PM: worshippers holding candles around the cross outside the Little White Church" loading="lazy" decoding="async">
                     <span style="position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1rem 1rem; background: linear-gradient(transparent, rgba(16, 32, 54, 0.88)); color: #fff; font-family: 'Playfair Display', serif; font-size: 1.4rem; text-align: center;">Christmas Eve Candlelight Services<span style="display: block; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; letter-spacing: 0.05em; margin-top: 0.3rem; color: #e8d59a;">Thursday, December 24 &middot; 5:00 &amp; 7:00 PM</span></span>
                 </a>
             </div>
-            <p style="text-align: center; max-width: 560px; margin: 1.5rem auto 0;">Join us in the Little White Church for carols and candlelight. Between services, gather in the fellowship hall at 6:00 PM for snacks and hot drinks.</p>
+            <ul style="list-style: none; padding: 0; text-align: center; max-width: 760px; margin: 1.5rem auto 0; line-height: 1.7;">
+                <li data-until="2026-12-13"><strong>Dec 12:</strong> a free breakfast with Santa for the whole family.</li>
+                <li data-until="2026-12-21"><strong>Dec 20:</strong> our youth lead Revive @ 5 with Christmas music and a youth-led message.</li>
+                <li data-until="2026-12-25"><strong>Dec 24:</strong> carols and candlelight at 5:00 and 7:00 PM, with snacks in the fellowship hall at 6:00.</li>
+            </ul>
             <div style="text-align: center; margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;">
-                <a href="https://ebz.onechurchsoftware.com/public/events/12558" target="_blank" rel="noopener" class="btn btn-primary">5:00 PM Service</a>
-                <a href="https://ebz.onechurchsoftware.com/public/events/12559" target="_blank" rel="noopener" class="btn btn-primary">7:00 PM Service</a>
+                <a href="https://ebz.onechurchsoftware.com/public/events/12558" target="_blank" rel="noopener" class="btn btn-primary" data-until="2026-12-25">Christmas Eve 5:00 PM</a>
+                <a href="https://ebz.onechurchsoftware.com/public/events/12559" target="_blank" rel="noopener" class="btn btn-primary" data-until="2026-12-25">Christmas Eve 7:00 PM</a>
                 <a href="events.html" class="btn btn-secondary">View More Events</a>
             </div>
         </div>

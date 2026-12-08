@@ -583,20 +583,21 @@ h4 { font-size: 1.25rem; }
 }
 
 /* Coming Up — Featured Events */
+/* Flex, not grid, so a lone card on the last row stays centered.
+   Up to three across at the 1200px container; stacks on phones. */
 .featured-events-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--space-xl);
-    max-width: 900px;
     margin: 0 auto;
 }
 
 .featured-event-card {
     display: block;
+    flex: 1 1 280px;
     aspect-ratio: 4 / 5;
-    max-width: 420px;
-    width: 100%;
-    margin: 0 auto;
+    max-width: 360px;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
