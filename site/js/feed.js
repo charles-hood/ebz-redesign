@@ -144,7 +144,13 @@ function fallback() {
 
 async function load() {
     try {
-        const res = await fetch(FEED_URL, { headers: { Accept: 'application/json' } });
+        // A stalled server must not leave the skeleton pulsing forever: give up after
+        // 10 s and show the fallback (older browsers without AbortSignal.timeout wait).
+        const opts = { headers: { Accept: 'application/json' } };
+        if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
+            opts.signal = AbortSignal.timeout(10000);
+        }
+        const res = await fetch(FEED_URL, opts);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const feed = await res.json();
         const posts = (feed.posts || []).slice(0, feed.show || 9);
