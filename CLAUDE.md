@@ -156,24 +156,14 @@ The `onechurch` MCP server is registered for this folder (local scope; sign in w
 
 Social icons in the footer of all pages are **Facebook and YouTube only**. Ebenezer has no Instagram account of its own; if one is created, that is the handle to add.
 
-### Juicer (Facebook Feed)
-Aggregates Facebook posts into an embedded feed on the homepage ("From Our Feed"). Using **Starter plan** (no branding).
+### Facebook feed (postcache)
+The homepage "From Our Feed" section shows the latest Facebook Page posts. Since Dec 8, 2026 they come from **postcache**, our own service on the VPS; Juicer.io is gone (it cost $19/month).
 
-**Feed URL:** https://www.juicer.io/feeds/ebzmethodistchurch
-
-**Implementation:**
-```html
-<!-- In <head> -->
-<link href="https://assets.juicer.io/embed.css" media="all" rel="stylesheet">
-
-<!-- In page body -->
-<ul class="juicer-feed" data-feed-id="ebzmethodistchurch" data-per="6"></ul>
-<script src="https://assets.juicer.io/embed.js" type="text/javascript"></script>
-```
-
-- `data-per="6"` limits to 6 posts (default is 15)
-- CSS loaded explicitly in `<head>` (required for mobile styling)
-- Modal positioning CSS configured in Juicer dashboard (not in local style.css)
+- On the server, `postcache.timer` reads the Ebenezer Church Page through Meta's Graph API every 30 minutes and writes `posts.json` plus WebP copies of the images to `/var/www/postcache/ebz/`. Caddy serves that folder at `https://ebzchurch.org/feed/`. It lives outside this repo, so `git pull` never touches it.
+- In this repo: `site/js/feed.js` (loaded as a module at the bottom of `index.html`) fetches `/feed/posts.json` when the section nears the viewport and builds the cards; the `.feed-*` rules in `site/css/style.css` style them. Show count comes from the JSON (`show`, 9). Cards link out to Facebook; there is no modal. If the JSON cannot load, the section shows a "Follow us on Facebook" button instead.
+- `feed.js` never inserts HTML from Facebook: every string goes in as text or a checked attribute. Keep it that way.
+- Local preview: `site/feed/` is gitignored. Fill it with the live feed (`rsync -a -e 'ssh -i ~/.ssh/reverse-proxy-key' root@167.71.24.36:/var/www/postcache/ebz/ site/feed/`) or a demo one (`~/Projects/postcache/.venv/bin/python ~/Projects/postcache/tools/demo_feed.py site/feed`), then run the usual `python3 -m http.server`.
+- Everything else (token renewal, alerts, logs, how many posts are kept) is in `~/Projects/postcache` (`README.md`, `TOKEN_SETUP.md`). If the feed stops updating, Charles gets an email; the site keeps showing the last good posts.
 
 ## Key Design Decisions
 
