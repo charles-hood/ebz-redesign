@@ -83,7 +83,7 @@ function card(post) {
     const img = post.images && post.images[0];
     // Only our own cached files (or https, should a future source need it).
     const imgOk = img && typeof img.src === 'string'
-        && (img.src.startsWith('/feed/img/') || img.src.startsWith('https://'));
+        && (/^\/feed\/img\/[0-9a-f]{24}\.webp$/.test(img.src) || img.src.startsWith('https://'));
     if (imgOk) {
         const media = el('a', { class: 'feed-media', href: permalink, target: '_blank',
             rel: 'noopener', 'aria-label': post.type === 'video'
