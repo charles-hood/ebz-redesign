@@ -408,7 +408,26 @@
     </footer>
 </div><!-- #page-wrap -->
 
+    <!-- Christmas greeting card with snowfall (js/christmas.js, .xmas-* in style.css).
+         Opens by itself from data-from until data-until (exclusive), once per
+         browser. Preview: ?asof=2026-12-25. For next year, change the dates here. -->
+    <dialog id="christmasCard" class="xmas" tabindex="-1" aria-labelledby="xmasTitle" data-from="2026-12-24" data-until="2026-12-27">
+        <div class="xmas-card">
+            <img class="xmas-art" data-src="images/christmas-card.webp" width="1024" height="1536" alt="Painting of Ebenezer's little white church on a snowy Christmas Eve, its windows glowing with candlelight">
+            <div class="xmas-copy">
+                <h2 id="xmasTitle">Merry<br>Christmas</h2>
+                <p class="xmas-verse">For unto us a child is born,<br>unto us a son is given.</p>
+                <p class="xmas-from">From all of us at Ebenezer Church</p>
+                <p class="xmas-tonight" data-only="2026-12-24" data-until-hour="19" hidden>Candlelight tonight at 7:00 PM</p>
+            </div>
+            <button type="button" class="xmas-enter" data-close>Come on in</button>
+            <button type="button" class="xmas-close" data-close aria-label="Close">&times;</button>
+        </div>
+        <canvas class="xmas-snow" aria-hidden="true"></canvas>
+    </dialog>
+
     <script src="js/main.js?v=20260617"></script>
+    <script defer src="js/christmas.js"></script>
     <script type="module" src="js/feed.js"></script>
 </body>
 </html>

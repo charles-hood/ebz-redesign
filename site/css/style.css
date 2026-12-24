@@ -950,6 +950,165 @@ h4 { font-size: 1.25rem; }
     }
 }
 
+/* Christmas greeting card (index.html #christmasCard, js/christmas.js).
+   Layers: art, then snow, then words and buttons, so flakes never cross the text.
+   .xmas-card must not get a transform, opacity or z-index: that would trap the layers.
+   Everything inside scales from --card-w. */
+.xmas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    outline: none;
+    overflow: hidden;
+    --card-w: min(90vw, 460px, 58vh);
+}
+
+@supports (height: 1dvh) {
+    .xmas { --card-w: min(90vw, 460px, 58dvh); }
+}
+
+.xmas[open] {
+    display: grid;
+    place-items: center;
+}
+
+.xmas::backdrop {
+    background: rgba(10, 22, 42, 0.86);
+    animation: xmasFade 0.8s ease;
+}
+
+.xmas-card {
+    display: grid;
+    width: var(--card-w);
+    height: calc(var(--card-w) * 1.5);
+}
+
+.xmas-card > * {
+    grid-area: 1 / 1;
+}
+
+.xmas-art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(4, 12, 28, 0.6);
+    animation: xmasFade 0.9s ease;
+}
+
+.xmas-snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.xmas-copy {
+    z-index: 2;
+    align-self: start;
+    padding: calc(var(--card-w) * 0.13) calc(var(--card-w) * 0.06) 0;
+    text-align: center;
+    color: #fdfaf2;
+    animation: xmasFade 1.4s ease;
+}
+
+.xmas-copy h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: calc(var(--card-w) * 0.115);
+    font-weight: 500;
+    line-height: 1.1;
+    color: inherit;
+}
+
+.xmas-copy p {
+    margin: 0;
+}
+
+.xmas-copy .xmas-verse {
+    margin-top: calc(var(--card-w) * 0.04);
+    font-family: var(--font-display);
+    font-size: max(1rem, calc(var(--card-w) * 0.046));
+    font-weight: 500;
+    line-height: 1.45;
+}
+
+.xmas-copy .xmas-from {
+    margin-top: calc(var(--card-w) * 0.04);
+    font-size: max(0.875rem, calc(var(--card-w) * 0.035));
+}
+
+.xmas-copy .xmas-tonight {
+    margin-top: calc(var(--card-w) * 0.02);
+    font-size: max(0.875rem, calc(var(--card-w) * 0.035));
+    font-weight: 700;
+    color: #f0dc9a;
+}
+
+.xmas-enter,
+.xmas-close {
+    z-index: 2;
+    border: 0;
+    cursor: pointer;
+    font-family: var(--font-body);
+    animation: xmasFade 1.4s ease;
+}
+
+.xmas-enter {
+    align-self: end;
+    justify-self: center;
+    margin-bottom: calc(var(--card-w) * 0.05);
+    min-height: 44px;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    background: #fdfaf2;
+    color: var(--color-primary-dark);
+    font-size: 1rem;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(10, 22, 42, 0.35);
+}
+
+.xmas-enter:hover {
+    background: #f0dc9a;
+}
+
+.xmas-close {
+    place-self: start end;
+    width: 44px;
+    height: 44px;
+    margin: 4px;
+    background: none;
+    color: #fdfaf2;
+    font-size: 1.75rem;
+    line-height: 1;
+}
+
+.xmas-enter:focus-visible,
+.xmas-close:focus-visible {
+    outline: 2px solid var(--color-accent-light);
+    outline-offset: 2px;
+}
+
+/* Phones held sideways: the card is tiny, so keep only the greeting. */
+@media (max-height: 500px) {
+    .xmas-copy .xmas-verse { display: none; }
+    .xmas-copy .xmas-from,
+    .xmas-copy .xmas-tonight { font-size: 0.75rem; }
+}
+
+@keyframes xmasFade {
+    from { opacity: 0; }
+}
+
 /* Visit Section */
 .section-visit {
     background: var(--color-bg);
@@ -1857,6 +2016,7 @@ h4 { font-size: 1.25rem; }
     .hero-scroll,
     .nav-toggle,
     .modal,
+    .xmas,
     .btn {
         display: none !important;
     }

@@ -13,7 +13,8 @@
 9. Sermons (`sermons/latest`) and the events page are OCS v3.1 embeds with no weekly maintenance.
 10. Apple Pay domain verification file added Sep 28, 2026 at `site/.well-known/apple-developer-merchantid-domain-association`; both ebzchurch.org and www.ebzchurch.org are registered in OCS. Keep the file (details under One Church Software).
 11. Contemporary service moved to **5:00 PM Sundays in the Historic Sanctuary** (Oct 19, 2026, per Candi); it was 10:00 AM in the Pardue Center. All three services are now in the little white church, and the site no longer mentions the Pardue Center except on the Easter page (last Easter's record).
-12. The session-by-session narrative was retired to `HISTORY.md` on 2026-08-25; `git log` and auto memory are the record going forward. Do not add dated session entries here.
+12. Christmas greeting card (built Dec 24, 2026): a `<dialog id="christmasCard">` near the bottom of `index.html`, with snowfall on a canvas. `js/christmas.js` opens it by itself from `data-from` until `data-until` (Dec 24 through Dec 26, 2026), once per browser, homepage only; the "Candlelight tonight" line shows only on Dec 24 before 7 PM. Preview with `?asof=2026-12-25` (always opens, never counts as seen). No snow for visitors who ask for reduced motion. The art is `images/christmas-card.webp`, a gpt-image-2.6 painting made from `church-hero.jpg`; the words are real text over it. The originals, plus an unused side view, are in `../ebzrefesh-archive/christmas-card-2026/`. To reuse it next year, change the dates and the "tonight" line.
+13. The session-by-session narrative was retired to `HISTORY.md` on 2026-08-25; `git log` and auto memory are the record going forward. Do not add dated session entries here.
 
 ## Project Overview
 
@@ -122,6 +123,10 @@ opens the hosted portal, which is already Apple Pay enabled on
 onechurchsoftware.com). It matters the day a giving form or portal is embedded
 on ebzchurch.org; OCS says such an embed should use the v3.2 embed script
 (`cdn.onechurchsoftware.com/embed/v3.2.js`) instead of v3.1.
+Checked 2026-12-13 (Ralf asked to "set up Apple Pay"): Give on the site
+leads to a payment step offering Apple Pay, seen in Chrome and on an iPhone;
+nothing on the site needed changing. Detail in
+`~/Projects/church-admin/onechurch/README.md`.
 
 **Online giving is a link-out, NOT an embed.** The portal URL is OCS's hosted
 "Ebenezer Little White Church" giving portal (ID 5). The whole donor form
