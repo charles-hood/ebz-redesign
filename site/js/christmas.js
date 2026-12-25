@@ -2,7 +2,8 @@
 //
 // The markup is <dialog id="christmasCard"> in index.html. It opens by itself
 // from data-from up to (not including) data-until, by the visitor's local
-// date, once per browser, so it needs no takedown deploy.
+// date, once per visit (sessionStorage: a new tab or window counts as a new
+// visit, moving between pages or reloading does not). No takedown deploy needed.
 // Preview any date with ?asof=YYYY-MM-DD: a preview always opens inside the
 // window and never marks the card as seen.
 (() => {
@@ -20,8 +21,8 @@
 
     // Storage throws in some private modes; the card then simply shows again.
     const seenKey = `christmasCard-${card.dataset.from}`;
-    const seen = () => { try { return localStorage.getItem(seenKey); } catch { return null; } };
-    const markSeen = () => { try { localStorage.setItem(seenKey, '1'); } catch { /* ignore */ } };
+    const seen = () => { try { return sessionStorage.getItem(seenKey); } catch { return null; } };
+    const markSeen = () => { try { sessionStorage.setItem(seenKey, '1'); } catch { /* ignore */ } };
     if (!preview && seen()) return;
 
     // The "tonight" line shows only on its own date, until its last service starts.
@@ -97,7 +98,6 @@
     card.addEventListener('close', () => {
         stopSnow();
         document.body.style.overflow = '';
-        if (!preview) markSeen();
     });
     card.addEventListener('click', (e) => {
         if (e.target.closest('[data-close]') || !e.target.closest('.xmas-card')) card.close();
@@ -106,6 +106,7 @@
     const open = () => {
         if (document.querySelector('.modal.active')) return;   // never cover an open modal
         card.showModal();
+        if (!preview) markSeen();   // now, not on close: a fast reload can beat the close event
         card.focus();   // not the button, which would open wearing a focus ring
         document.body.style.overflow = 'hidden';
         startSnow();
